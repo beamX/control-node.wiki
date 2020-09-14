@@ -14,18 +14,24 @@ to control node which then stores it locally onto the filesystem.
 
 ```elixir
 %ControlNode.Registry.Local{
-  path: "/path/to/archive/storage/folder"  
+  path: "/path/to/local/archive/folder"  
 }
 ```
 
 ### Support App definition config
 
 ```elixir
+%ControlNode.Host.SSH{
+  host: "host-vm",
+  user: "username"
+}
+```
+
+```elixir
 %ControlNode.Application{
   name: :my_production_app,
   registry: %ControlNode.Registry.Local{},
-  deployment_hosts: ["host-1", "host-2"],
-  deployment_strategy: :restart
+  rollout_strategy: :restart
 }
 ```
 
@@ -33,7 +39,8 @@ to control node which then stores it locally onto the filesystem.
 
 ```elixir
 %ControlNode.Namespace{
-  name: :staging,
-  applications: [%ControlNode.Application{}]
+  tag: :staging,
+  deployment_hosts: [%ControlNode.Host.SSH{}],
+  application: %ControlNode.Application{}
 }
 ```
