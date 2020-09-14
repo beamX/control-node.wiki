@@ -7,10 +7,12 @@ Welcome to the control-node wiki!
 **Assumptions**
 - Elixir release tar.gz file is available
 
-### Support local registry
+### Registry
 A registry will allow users to upload an archive as a new release. This archive can then later be used to 
-deploy the version. In the first iteration support only local registry i.e. an archive is directly uploaded
-to control node which then stores it locally onto the filesystem.
+deploy the version. 
+
+#### Local registry
+In the first iteration support only local registry i.e. an archive is directly uploaded to control node which then stores it locally onto the filesystem.
 
 ```elixir
 %ControlNode.Registry.Local{
@@ -18,7 +20,13 @@ to control node which then stores it locally onto the filesystem.
 }
 ```
 
-### Support App definition config
+### Application deployment config
+
+#### Host
+Host is a machine where the release is deployed. 
+
+##### SSH host
+SSH is used to upload the release to the `host`
 
 ```elixir
 %ControlNode.Host.SSH{
@@ -27,20 +35,34 @@ to control node which then stores it locally onto the filesystem.
 }
 ```
 
+### Application deployment config
+Application configuration defines the deployment configuration for the releases of a given application.
+
 ```elixir
 %ControlNode.Application{
   name: :my_production_app,
   registry: %ControlNode.Registry.Local{},
-  rollout_strategy: :restart
+  boot_strategy: :restart,
+  rollout_strategy: :incremental_replace
 }
 ```
 
-### Support Namespace configuration
+`rollout_strategy` : Directs how to deploy the release and remove the existing nodes.
+  - `:incremental_replace` will deploy the release using the `boot_strategy` one-by-one to existing nodes.
+
+`boot_strategy` : defines how the service is to be upgraded to the new version.
+
+### Namespace configuration
+A logical unit which contains an application deployment definition for the given Namespace. It mainly defines the hosts where the application should be deployed to and the environment variables.
 
 ```elixir
 %ControlNode.Namespace{
   tag: :staging,
   deployment_hosts: [%ControlNode.Host.SSH{}],
+  environment: "TODO",
   application: %ControlNode.Application{}
 }
 ```
+
+### Environment variables
+TODO
