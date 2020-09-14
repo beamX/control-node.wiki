@@ -39,8 +39,8 @@ SSH is used to upload the release to the `host`
 Application configuration defines the deployment configuration for the releases of a given application.
 
 ```elixir
-%ControlNode.Application{
-  name: :my_production_app,
+%ControlNode.ReleaseConfig{
+  application_name: :my_production_app,
   registry: %ControlNode.Registry.Local{},
   boot_strategy: :restart,
   rollout_strategy: :incremental_replace
