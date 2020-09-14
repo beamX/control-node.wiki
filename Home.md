@@ -18,6 +18,7 @@ to control node which then stores it locally onto the filesystem.
 ```elixir
 %ControlNode.Application{
   name: :my_production_app,
+  deployment_hosts: ["host-1", "host-2"],
   deployment_strategy: :restart,
 }
 ```
@@ -27,7 +28,6 @@ to control node which then stores it locally onto the filesystem.
 ```elixir
 %ControlNode.Namespace{
   name: :staging,
-  deployment_hosts: ["host-1", "host-2"],
   applications: [%ControlNode.Application{}]
 }
 ```
