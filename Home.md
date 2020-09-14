@@ -12,14 +12,20 @@ A registry will allow users to upload an archive as a new release. This archive 
 deploy the version. In the first iteration support only local registry i.e. an archive is directly uploaded
 to control node which then stores it locally onto the filesystem.
 
+```elixir
+%ControlNode.Registry.Local{
+  path: "/path/to/archive/storage/folder"  
+}
+```
 
 ### Support App definition config
 
 ```elixir
 %ControlNode.Application{
   name: :my_production_app,
+  registry: %ControlNode.Registry.Local{},
   deployment_hosts: ["host-1", "host-2"],
-  deployment_strategy: :restart,
+  deployment_strategy: :restart
 }
 ```
 
