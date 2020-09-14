@@ -1,1 +1,33 @@
 Welcome to the control-node wiki!
+
+# Development
+
+## Stage 1
+
+**Assumptions**
+- Elixir release tar.gz file is available
+
+### Support local registry
+A registry will allow users to upload an archive as a new release. This archive can then later be used to 
+deploy the version. In the first iteration support only local registry i.e. an archive is directly uploaded
+to control node which then stores it locally onto the filesystem.
+
+
+### Support App definition config
+
+```elixir
+%ControlNode.Application{
+  name: :my_production_app,
+  deployment_strategy: :restart,
+}
+```
+
+### Support Namespace configuration
+
+```elixir
+%ControlNode.Namespace{
+  name: :staging,
+  deployment_hosts: ["host-1", "host-2"],
+  applications: [%ControlNode.Application{}]
+}
+```
