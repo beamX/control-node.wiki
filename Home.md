@@ -39,7 +39,7 @@ SSH is used to upload the release to the `host`
 Application configuration defines the deployment configuration for the releases of a given application.
 
 ```elixir
-%ControlNode.ReleaseConfig{
+%ControlNode.DeploymentConfig{
   application_name: :my_production_app,
   registry: %ControlNode.Registry.Local{},
   boot_strategy: :restart,
@@ -51,6 +51,10 @@ Application configuration defines the deployment configuration for the releases 
   - `:incremental_replace` will deploy the release using the `boot_strategy` one-by-one to existing nodes.
 
 `boot_strategy` : defines how the service is to be upgraded to the new version.
+
+
+
+
 
 ### Namespace configuration
 A logical unit which contains an application deployment definition for the given Namespace. It mainly defines the hosts where the application should be deployed to and the environment variables.
@@ -73,3 +77,14 @@ It is essential to ensure that there is only 1 release config for an application
 
 ### Environment variables
 TODO
+
+
+### API
+
+**API**
+
+```elixir
+@type tar_file :: binary
+
+@spec upload_release(%DeploymentConfig{}, host, tar_file) :: :ok | {:error, term()}
+```
