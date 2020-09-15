@@ -59,10 +59,17 @@ A logical unit which contains an application deployment definition for the given
 %ControlNode.Namespace{
   tag: :staging,
   deployment_hosts: [%ControlNode.Host.SSH{}],
+  deployment_trigger: :manual,
   environment: "TODO",
-  application: %ControlNode.Application{}
+  release_config: %ControlNode.ReleaseConfig{},
 }
 ```
+
+`deployment_trigger` :: :manual | :new_release
+
+**Checks**
+
+It is essential to ensure that there is only 1 release config for an application per namespace
 
 ### Environment variables
 TODO
