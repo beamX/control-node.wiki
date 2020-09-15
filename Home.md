@@ -65,7 +65,7 @@ A logical unit which contains an application deployment definition for the given
 }
 ```
 
-`deployment_trigger` :: :manual | :new_release
+`deployment_trigger :: :manual | :new_release`
 
 **Checks**
 
