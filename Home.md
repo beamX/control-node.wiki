@@ -64,6 +64,7 @@ A logical unit which contains an application deployment definition for the given
   tag: :staging,
   deployment_hosts: [%ControlNode.Host.SSH{}],
   deployment_trigger: :manual,
+  host_path_prefix: "/opt/some/path",
   environment: "TODO",
   release_config: %ControlNode.ReleaseConfig{},
 }
