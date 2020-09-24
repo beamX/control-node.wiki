@@ -39,11 +39,10 @@ SSH is used to upload the release to the `host`
 Application configuration defines the deployment configuration for the releases of a given application.
 
 ```elixir
-%ControlNode.ReleaseConfig{
-  application_name: :my_production_app,
+%ControlNode.ApplicationSpec{
+  name: :my_production_app,
   registry: %ControlNode.Registry.Local{},
   boot_strategy: :restart,
-  rollout_strategy: :incremental_replace
 }
 ```
 
@@ -60,13 +59,14 @@ Application configuration defines the deployment configuration for the releases 
 A logical unit which contains an application deployment definition for the given Namespace. It mainly defines the hosts where the application should be deployed to and the environment variables.
 
 ```elixir
-%ControlNode.Namespace{
+%ControlNode.NamespaceSpec{
   tag: :staging,
-  deployment_hosts: [%ControlNode.Host.SSH{}],
-  deployment_trigger: :manual,
   host_path_prefix: "/opt/some/path",
+  hosts: [%ControlNode.Host.SSH{}],
+  release_type: :incremental_replace,
+  release_trigger: :manual,
   environment: "TODO",
-  release_config: %ControlNode.ReleaseConfig{},
+  application_spec: %ControlNode.ApplicationSpec{},
 }
 ```
 
